@@ -58,22 +58,24 @@
   .stage:after{bottom:0}
 
   /* ========= Верх — ряд фото ======== */
-  .top-row{
-    display:flex;
-    gap:14px;
-    margin-bottom:18px;
-  }
+ .top-row{
+  display:flex;
+  gap:14px;
+  margin-bottom:18px;
+  overflow-x:auto;        /* ← важно */
+  scrollbar-width:none;   /* Firefox */
+}
+
+.top-row::-webkit-scrollbar{
+  display:none;           /* Chrome / Safari */
+}
+
 .thumb{
-  width:100%;
-  aspect-ratio: 1 / 1; /* ← ГЛАВНОЕ */
+  width:110px;
+  aspect-ratio: 1 / 1;    /* ← квадрат ВСЕГДА */
+  flex-shrink:0;          /* ← не сжимаются */
   border-radius:10px;
   overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));
-  border: 3px solid rgba(255,255,255,0.03);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,0,0,0.3);
 }
 
 .thumb img{
@@ -243,11 +245,30 @@
 
   /* ========= Адаптив ========= */
   @media (max-width:600px){
-  .top-row{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:12px;
+
+  body{
+    padding:14px;
+    align-items:flex-start;
   }
+
+  .stage{
+    padding:16px;
+  }
+
+  .layout{
+    grid-template-columns: 1fr;
+  }
+
+  .right-col{
+    margin-top:20px;
+  }
+
+  .music-card,
+  .hb-card{
+    opacity:0.95;
+  }
+}
+
 }
 </style>
 </head>
@@ -428,4 +449,5 @@ setPlayIcon(false);
 </script>
 
 </body>
+
 </html>
