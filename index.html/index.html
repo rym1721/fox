@@ -58,24 +58,25 @@
   .stage:after{bottom:0}
 
   /* ========= Верх — ряд фото ======== */
- .top-row{
+.top-row{
   display:flex;
-  gap:14px;
-  margin-bottom:18px;
-  overflow-x:auto;        /* ← важно */
-  scrollbar-width:none;   /* Firefox */
+  gap:8px;
+  margin-bottom:14px;
+  justify-content:space-between;
 }
+
 
 .top-row::-webkit-scrollbar{
   display:none;           /* Chrome / Safari */
 }
 
 .thumb{
-  width:110px;
-  aspect-ratio: 1 / 1;    /* ← квадрат ВСЕГДА */
-  flex-shrink:0;          /* ← не сжимаются */
+  width:22vw;              /* ← ключевой момент */
+  max-width:110px;
+  aspect-ratio: 1 / 1;     /* всегда квадрат */
   border-radius:10px;
   overflow:hidden;
+  flex-shrink:0;
 }
 
 .thumb img{
@@ -244,30 +245,26 @@
   .pumpkin img{ width:100%; height:100%; object-fit:contain; display:block; border-radius:8px; }
 
   /* ========= Адаптив ========= */
-  @media (max-width:600px){
+@media (max-width:600px){
 
   body{
-    padding:14px;
-    align-items:flex-start;
+    padding:10px;
   }
 
   .stage{
-    padding:16px;
+    padding:14px;
   }
 
-  .layout{
-    grid-template-columns: 1fr;
+  .greeting{
+    height: auto;
+    max-height: 55vh;   /* поздравление — центр экрана */
   }
 
   .right-col{
-    margin-top:20px;
-  }
-
-  .music-card,
-  .hb-card{
-    opacity:0.95;
+    margin-top:18px;
   }
 }
+
 
 }
 </style>
@@ -451,3 +448,4 @@ setPlayIcon(false);
 </body>
 
 </html>
+
