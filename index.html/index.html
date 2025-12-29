@@ -60,23 +60,22 @@
   /* ========= Верх — ряд фото ======== */
 .top-row{
   display:flex;
-  gap:8px;
-  margin-bottom:14px;
-  justify-content:space-between;
+  gap:14px;
+  margin-bottom:18px;
+  overflow-x:auto;        /* ← важно */
+  scrollbar-width:none;   /* Firefox */
 }
-
 
 .top-row::-webkit-scrollbar{
   display:none;           /* Chrome / Safari */
 }
 
 .thumb{
-  width:22vw;              /* ← ключевой момент */
-  max-width:110px;
-  aspect-ratio: 1 / 1;     /* всегда квадрат */
+  width:110px;
+  aspect-ratio: 1 / 1;    /* ← квадрат ВСЕГДА */
+  flex-shrink:0;          /* ← не сжимаются */
   border-radius:10px;
   overflow:hidden;
-  flex-shrink:0;
 }
 
 .thumb img{
@@ -248,25 +247,28 @@
 @media (max-width:600px){
 
   body{
-    padding:10px;
+    padding:14px;
+    align-items:flex-start;
   }
 
   .stage{
-    padding:14px;
+    padding:16px;
   }
 
-  .greeting{
-    height: auto;
-    max-height: 55vh;   /* поздравление — центр экрана */
+  .layout{
+    grid-template-columns: 1fr;
   }
 
   .right-col{
-    margin-top:18px;
+    margin-top:20px;
+  }
+
+  .music-card,
+  .hb-card{
+    opacity:0.95;
   }
 }
 
-
-}
 </style>
 </head>
 <body>
@@ -448,4 +450,5 @@ setPlayIcon(false);
 </body>
 
 </html>
+
 
